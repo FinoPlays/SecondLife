@@ -99,7 +99,16 @@ if (-not $payloadDir) {
 $pluginExtra = $null
 if (-not (Test-Path (Join-Path $payloadDir 'Openplanet-Plugin\BatchMapUpload.op'))) {
     $op = Join-Path $env:USERPROFILE 'OpenplanetNext\Plugins\BatchMapUpload.op'
-    if (Test-Path $op) { $pluginExtra = $op; Write-Host 'Openplanet-Plugin aus OpenplanetNext\Plugins uebernommen.' }
+    $plugSrc = Join-Path (Split-Path -Parent $here) 'plugin\BatchMapUpload'
+    if (Test-Path (Join-Path $plugSrc 'Main.as')) {
+        # im GitHub-Repo: Plugin aus dem Quellcode packen (.op = Zip mit info.toml und Main.as)
+        $op = Join-Path $env:TEMP 'secondlife-BatchMapUpload.op'
+        if (Test-Path $op) { Remove-Item $op -Force }
+        $oz = [System.IO.Compression.ZipFile]::Open($op, [System.IO.Compression.ZipArchiveMode]::Create)
+        try { foreach ($f in @('info.toml', 'Main.as')) { [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($oz, (Join-Path $plugSrc $f), $f, [System.IO.Compression.CompressionLevel]::Optimal) } } finally { $oz.Dispose() }
+        $pluginExtra = $op; Write-Host 'Openplanet-Plugin aus dem Quellcode gepackt.'
+    }
+    elseif (Test-Path $op) { $pluginExtra = $op; Write-Host 'Openplanet-Plugin aus OpenplanetNext\Plugins uebernommen.' }
     else { Write-Host 'Hinweis: Das Openplanet-Plugin "Batch Map Upload" wurde nicht gefunden und ist nicht im Setup.' -ForegroundColor Yellow }
 }
 Write-Host "Dateien: $payloadDir"

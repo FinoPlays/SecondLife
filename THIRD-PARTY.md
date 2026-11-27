@@ -16,7 +16,7 @@ Alles, was Second Life von anderen verwendet, mit Herkunft und Lizenz. Second Li
 | Komponente | Wofür | Lizenz | Quelle |
 |---|---|---|---|
 | **Nations Converter 2** (BigBang1112) inkl. NC2-Items und `liblzo2.dll` | TMNF-Maps für Trackmania (2020) umwandeln | GPL-3.0 | [github.com/bigbang1112/nations-converter](https://github.com/bigbang1112/nations-converter) |
-| Openplanet-Plugin „Batch Map Upload“ | mehrere Maps auf einmal hochladen; Upload-Weg nach XertroVs „Upload Map to Nadeo“ | – | [openplanet.dev](https://openplanet.dev) |
+| Openplanet-Plugin „Batch Map Upload“ (eigener Code, [`plugin/`](plugin)) | mehrere Maps auf einmal hochladen; Upload-Weg nach XertroVs Plugin „Upload Map to Nadeo“ | GPL-3.0 (wie dieses Projekt) | [openplanet.dev](https://openplanet.dev) |
 
 ## Daten und Vorlagen
 

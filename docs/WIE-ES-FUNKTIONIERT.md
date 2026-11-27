@@ -9,6 +9,7 @@ Diese Seite erklärt, was im Programm passiert – vom Start über Second Lap un
 - [Second Skin](#second-skin)
 - [Eigene 3D-Modelle TMNF → TM2020](#eigene-3d-modelle-tmnf--tm2020)
 - [KI-Hochrechner](#ki-hochrechner)
+- [Openplanet-Plugin](#openplanet-plugin)
 - [Setup](#setup)
 - [Wo Second Life Dateien ablegt](#wo-second-life-dateien-ablegt)
 
@@ -147,6 +148,16 @@ Skins mit eigenem TMNF-Modell (`MainBodyHigh.Solid.Gbx`) werden für TM2020 umge
 - Die Gewichte sind wie bei Real-ESRGAN mit `--denoise_strength 0.2` gemischt: 20 % „general“ und 80 % „wdn“ (milde Entrauschung), als float16 gespeichert. `tools/upscaler/make_upscale_bin.py` erzeugt aus den beiden offiziellen Dateien byte-genau dieselbe `upscale_v3.bin`.
 - Gerechnet wird komplett in C# (mit `System.Numerics.Vector<float>`), ohne GPU und ohne zusätzliche Programme: in Kacheln von 160 Pixeln mit 12 Pixeln Überlappung, auf allen Prozessorkernen. Das Ergebnis ×4 wird per 2×2-Mittelung auf ×2 verkleinert – das sieht ruhiger aus als direkt ×2.
 - Ein Skin braucht damit je nach Prozessor etwa 1 bis 3 Minuten; in den Einstellungen lässt es sich abschalten.
+
+## Openplanet-Plugin
+
+`plugin/BatchMapUpload/Main.as`
+
+„Batch Map Upload“ lädt nach dem Konvertieren alle Maps eines Ordners auf einmal zu Nadeo hoch. Es läuft im Spiel über [Openplanet](https://openplanet.dev):
+
+- Es erkennt den Ordner der Map, die gerade im Editor offen ist, und listet die Maps darin.
+- Je Map prüft es, ob sie schon bei Nadeo liegt (`Map_NadeoServices_GetFromUid`) und ob sie noch validiert oder gespeichert werden muss.
+- Fertige Maps meldet es nacheinander über den `DataFileMgr` des Menüs an (`Map_NadeoServices_Register`), mit Pause dazwischen. Der Upload-Weg folgt XertroVs Plugin „Upload Map to Nadeo“.
 
 ## Setup
 

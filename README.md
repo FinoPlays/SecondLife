@@ -36,13 +36,14 @@ Voraussetzungen: Windows 10/11 mit .NET Framework 4.8 (ist bei Windows 10/11 dab
 
 ## Alles offen
 
-Der komplette Quellcode liegt in diesem Repository – das Programm, das Setup, die Startanimation und auch die Skripte, mit denen die mitgelieferten Daten (Farbzuordnung der Autos, KI-Gewichte, Animationsbilder) erzeugt wurden.
+Der komplette Quellcode liegt in diesem Repository – das Programm, das Setup, das Openplanet-Plugin, die Startanimation und auch die Skripte, mit denen die mitgelieferten Daten (Farbzuordnung der Autos, KI-Gewichte, Animationsbilder) erzeugt wurden.
 
 | Ordner | Inhalt |
 |---|---|
 | [`src/SecondLife`](src/SecondLife) | Startmenü, Startanimation, Second Lap |
 | [`src/SecondSkin`](src/SecondSkin) | Second Skin: Skin-Umrechnung, ManiaPark, 3D-Modelle, KI-Hochrechner (auch einzeln baubar) |
 | [`installer`](installer) | Setup (`SecondLife-Setup.exe`) und Bau-Skript |
+| [`plugin`](plugin) | Openplanet-Plugin „Batch Map Upload“ (viele Maps auf einmal zu Nadeo hochladen) |
 | [`tools/upscaler`](tools/upscaler) | erzeugt die KI-Gewichte `upscale_v3.bin` aus den offiziellen Real-ESRGAN-Dateien |
 | [`tools/skin-maps`](tools/skin-maps) | Blender-Skripte für die Farbzuordnung altes Auto ↔ CarSport und die Garagen-Icons |
 | [`tools/splash`](tools/splash) | Renderer der Startanimation |

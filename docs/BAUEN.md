@@ -23,8 +23,9 @@ Beim Bauen packt `src/EmbedLibs.targets` alle NuGet-Bibliotheken (GBX.NET und se
 Unter Windows im Ordner `installer` die Datei **`Installer bauen.bat`** starten. Das Skript
 
 1. baut `SecondLife.exe` aus `src` (wenn das .NET SDK installiert ist) oder nimmt die fertige aus `installer\Programm`,
-2. sucht den Nations Converter 2 mit NC2-Items und Openplanet-Plugin (Ordner `installer\Dateien`, ein installiertes Second Life/Second Lap) – und lädt den Converter sonst von GitHub,
-3. packt alles in eine Zip und baut daraus mit dem C#-Compiler von Windows die **`SecondLife-Setup.exe`**.
+2. sucht den Nations Converter 2 mit NC2-Items (Ordner `installer\Dateien`, ein installiertes Second Life/Second Lap) – und lädt den Converter sonst von GitHub,
+3. packt das Openplanet-Plugin aus `plugin/BatchMapUpload`,
+4. packt alles in eine Zip und baut daraus mit dem C#-Compiler von Windows die **`SecondLife-Setup.exe`**.
 
 Persönliche Dateien (Einstellungen, Protokolle) werden dabei nicht eingepackt.
 
