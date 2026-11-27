@@ -1,0 +1,293 @@
+﻿Second Life – Anleitung
+=======================
+
+Second Lap und Second Skin in einem Programm.
+
+  • Second Lap: Maps auf TrackmaniaExchange (TMX) suchen und direkt mit dem
+    Nations Converter 2 für das neue Trackmania konvertieren.
+  • Second Skin: Skins zwischen TMNF, TM2 und TM2020 umwandeln – auch eigene
+    3D-Modelle aus TMNF für TM2020.
+
+Version 1.0.1 · von FinoE5 · enthält Second Lap 1.2 und Second Skin 2.4.1
+
+
+1. INSTALLATION
+---------------
+
+SecondLife-Setup.exe starten und den Schritten folgen:
+
+  • Seite 1: Installationsordner (Standard: AppData\Local\Programs\Second Life),
+    Desktop-Verknüpfung, Startmenü-Eintrag, NC2-Blöcke/-Items kopieren.
+  • Seite 2: optional das Openplanet-Plugin "Batch Map Upload" (siehe Abschnitt 8).
+
+Admin-Rechte sind nicht nötig. Sprache und Dark Mode richten sich nach Windows
+und lassen sich oben im Setup umstellen.
+
+Ist Second Lap schon installiert, wird es durch Second Life ersetzt: deine
+Einstellungen und der Namens-Cache werden übernommen, die alte Verknüpfung
+"Second Lap", der alte Eintrag unter "Apps" und der alte Programmordner
+verschwinden. Deine konvertierten Maps bleiben, wo sie sind.
+
+Windows zeigt bei nicht signierten Programmen eventuell "Der Computer wurde
+durch Windows geschützt". Dann auf "Weitere Informationen" > "Trotzdem
+ausführen" klicken.
+
+
+2. DAS STARTMENÜ
+----------------
+
+Beim Start läuft eine kurze Animation (gut 4 Sekunden): das Second-Skin-Auto
+setzt auf die Second-Lap-Strecke, fährt sie ab und zeichnet dabei das
+Second-Life-Logo. Ein Klick oder eine Taste
+überspringt sie. Ganz abschalten: in %APPDATA%\SecondLife\settings.txt die
+Zeile splash=on in splash=off ändern.
+
+Danach wählst du, was du gerade machen willst:
+"Second Lap" (Maps) oder "Second Skin" (Skins). Ein Klick auf die Karte
+öffnet das Werkzeug.
+
+Zurück ins Menü geht es mit dem Pfeil ganz oben links. Beide Werkzeuge bleiben
+dabei offen: Suchergebnisse, Auswahl und laufende Konvertierungen bleiben
+erhalten, wenn du zwischendurch ins andere wechselst.
+
+Sprache (Deutsch/English) und Hell/Dunkel stellst du oben rechts im Menü oder
+in einem der Werkzeuge um – es gilt dann überall. Second Lap kann zusätzlich
+Französisch; das bleibt nur in Second Lap.
+
+Beim Schließen fragt Second Life nach, wenn Second Skin noch arbeitet. Läuft in
+Second Lap noch eine Konvertierung, erst warten oder dort abbrechen.
+
+
+3. SECOND LAP
+-------------
+
+Second Lap sucht Maps auf TrackmaniaExchange (TMX), lädt sie herunter und
+konvertiert sie mit dem Nations Converter 2 für das neue Trackmania –
+alles in einem Fenster, ohne die Maps vorher einzeln herunterzuladen.
+
+Alte Strecken, zweite Runde.
+
+
+4. MAPS SUCHEN
+--------------
+
+Oben die TMX-Seite wählen (z. B. TMUF-X) und ins Suchfeld eintippen oder
+einfügen, dann Enter oder "Suchen":
+
+  a) einen Author oder Map-Namen. Freitext wird zuerst als Author gesucht,
+     gibt es keinen Treffer, als Map-Name. Gezielt geht es mit
+     author: "Name".
+
+  b) einen TMX-Link. Das funktioniert mit
+       – Such-Links, z. B. https://tmuf.exchange/tracksearch?query=author%3a+%22Name%22
+       – einzelnen Map-Links (…/trackshow/12345)
+       – einfach Track-IDs, getrennt mit Komma oder Leerzeichen
+
+Die gefundenen Maps erscheinen als Karten. Ein Klick auf eine Karte wählt sie
+aus oder ab ("Alle" / "Keine" helfen dabei). Maps, die schon im Zielordner
+liegen, sind als "Schon konvertiert" markiert und nicht vorausgewählt.
+
+
+5. KONVERTIEREN
+---------------
+
+  1. Rechts den Zielordner prüfen. Standard: Dokumente\Trackmania\Maps\Second Lap.
+     Mit "Ändern" lässt sich ein anderer Ordner wählen, z. B. einer pro Author.
+  2. Die beiden Schalter einstellen (siehe unten).
+  3. Den grünen Knopf "… Maps konvertieren" klicken.
+
+Second Lap lädt jede Map von TMX, startet den Converter im Hintergrund und legt
+das Ergebnis im Zielordner ab. Jede Karte zeigt ihren Fortschritt, rechts
+siehst du den Gesamtstand. "Abbrechen" stoppt nach dem aktuellen Schritt,
+danach bringt dich "Zurück" wieder zur Auswahl.
+
+Die zwei Schalter:
+
+  • Validiert (Medaillenzeiten)
+    Die Map übernimmt Author-, Gold-, Silber- und Bronzezeit vom Original und
+    gilt damit als validiert. Du musst sie nicht erst im Editor durchfahren.
+
+  • Direkt spielbar
+    Die Map wird so gespeichert, dass Trackmania sie sofort spielen lässt –
+    ohne sie im Editor zu speichern und ohne Schattenberechnung. Dieser Haken
+    setzt automatisch auch "Validiert".
+
+Wichtig:
+  – Die Maps haben dann keine berechneten Schatten. Speicherst du eine Map
+    später im Editor, berechnet das Spiel sie wie gewohnt neu.
+  – Die Medaillenzeiten stammen aus dem alten Spiel. Ob jede Map im neuen
+    Trackmania wirklich fahrbar ist und die Zeiten erreichbar sind, hat
+    niemand geprüft. Vor dem Hochladen lieber kurz testen.
+
+
+6. NC2-ITEMS
+------------
+
+Konvertierte Maps benutzen eigene Blöcke und Items des Converters ("NC2").
+Ohne sie zeigt Trackmania die Maps nicht richtig an. Das Setup kopiert sie
+standardmäßig mit. Unten in der Statusleiste steht, ob sie installiert sind.
+Nach einem Converter-Update oder wenn etwas fehlt: Einstellungen (Knopf oben
+rechts) > NC2-Blöcke und -Items > "Neu kopieren".
+
+
+7. CONVERTER AKTUALISIEREN
+--------------------------
+
+Einstellungen > Nations Converter > "Nach Updates suchen" sucht auf GitHub
+(bigbang1112/nations-converter) nach einem neueren Nations Converter, fragt
+nach und tauscht ihn aus. Danach einmal "Neu kopieren" bei den NC2-Items.
+
+
+8. OPENPLANET-PLUGIN "BATCH MAP UPLOAD"
+---------------------------------------
+
+Lädt alle Maps aus einem Ordner unter Dokumente\Trackmania\Maps auf einmal zu
+den Nadeo-Servern hoch – praktisch nach dem Konvertieren.
+
+Voraussetzungen:
+  • Openplanet ist installiert.
+  • In Openplanet (F3) unter Developer > Signature Mode ist "Developer" aktiv.
+    Das Plugin ist nicht von Openplanet signiert und lädt sonst nicht.
+  • Für das Hochladen ist Club-Zugang nötig.
+
+Installiert wird es nach OpenplanetNext\Plugins\BatchMapUpload.op. Die Datei
+liegt außerdem im Programmordner unter Openplanet-Plugin\.
+
+Benutzen:
+  1. Im Spiel F3 > Plugins > "Batch Map Upload" öffnen.
+  2. Ordner im Dropdown wählen. Ist eine Map im Editor offen, springt das
+     Dropdown automatisch auf deren Ordner.
+  3. Die Liste zeigt pro Map:
+       fertig                     – wird hochgeladen
+       muss validiert werden      – im Editor öffnen und durchfahren
+       muss gespeichert werden    – im Editor öffnen und speichern
+                                    (oder in Second Lap mit "Direkt spielbar" neu konvertieren)
+     Im Hauptmenü gibt es dafür pro Map den Knopf "Im Editor öffnen".
+  4. Im Hauptmenü "Hochladen" klicken. Maps, die schon bei Nadeo liegen,
+     werden übersprungen. "Anhalten" stoppt nach der aktuellen Map.
+
+Hinweise:
+  – Hochladen geht nur aus dem Hauptmenü, nicht aus dem Editor oder einer Map.
+  – Nadeo kann einzelne Maps ablehnen; der Grund steht dann in der Liste.
+  – Das Plugin wurde mit KI erstellt und ist deshalb nicht im offiziellen
+    Openplanet-Plugin-Manager erhältlich.
+
+
+9. SECOND SKIN
+--------------
+
+Oben rechts zwei Entscheidungen:
+  ZIEL:  TM2020, TMNF oder TM2
+  AUTO:  Altes Auto (Stadium-Auto)  oder  Neues Auto (CarSport)
+
+  Gleiches Auto wie beim Skin  -> Lackierung wird 1:1 übernommen
+  Anderes Auto                 -> Lackierung wird umgerechnet
+
+  Beispiele
+    TMNF-Skin   -> TM2020 + Altes Auto : altes Auto in TM2020, Original-Lackierung
+    TM2020-Skin -> TMNF   + Neues Auto : CarSport in TMNF, Original-Lackierung
+    TMNF-Skin   -> TM2020 + Neues Auto : auf das CarSport umgerechnet
+
+  Das "andere" Auto kommt als Modell-Paket von ManiaPark und wird beim
+  ersten Gebrauch automatisch geladen:
+    Altes Auto in TM2020:   bmx22c & DRUNUB ("TMNF USA Skin (for TM2020)")
+    CarSport in TMNF/TM2:   JustSpeeding ("CarSport")
+
+  Skins, die schon auf so einem Paket aufbauen (z. B. "CarSport - VALVOLINE"
+  oder "TMNF Germany Skin (for TM2020)"), erkennt Second Skin und übernimmt
+  deren Lackierung ebenfalls 1:1.
+
+Eigene 3D-Modelle aus TMNF -> TM2020
+  Skins mit eigenem Modell (z. B. BW / StadiumCar mk II, Formel-Autos,
+  Straßenautos aus dem Carpark) werden für TM2020 umgebaut: Karosserie,
+  Räder, Aufhängung – alles dreht und lenkt mit. Ziel "TM2020" wählen, solche
+  Skins stehen dann auf "Bereit (3D)". Ergebnis: "Name (TMNF, 3D).zip" in
+  Models\CarSport.
+  Die Texturen werden per KI (Real-ESRGAN) von 1024 auf 2048 hochgerechnet,
+  Farben etwas kräftiger, Glanzlack statt Metall, kein Dreckfilm. Das kostet
+  je Skin etwa 1–3 Minuten und lässt sich in den Einstellungen abschalten.
+  Noch nicht dabei: Glasscheiben und der alte Fahrerkopf. Eigene Modelle aus
+  TM2 (Model.Pack.Gbx) gehen nicht, die sind verschlüsselt.
+
+Reiter "Meine Skins"
+  Zeigt deine Skins aus allen drei Spielen (oben ein-/ausschaltbar).
+  Anklicken -> "Konvertieren". Zip-Dateien lassen sich auch ins Fenster ziehen.
+
+Reiter "ManiaPark"
+  Suchen (Name oder @Autor), Spiel und Sortierung wählen.
+  Ein Klick lädt den Skin und bringt ihn ins gewählte Ziel.
+
+Was wohin kommt
+  TM2020: Dokumente\Trackmania\Skins\Models\CarSport
+          Im Spiel: Garage -> Skin hochladen -> Models\CarSport
+  TMNF:   Dokumente\Trackmania\Skins\Vehicles\StadiumCar
+  TM2:    Dokumente\ManiaPlanet\Skins\Vehicles\StadiumCar
+          (mit eigenem Modell: ...\Skins\Models\StadiumCar)
+
+Grenzen
+  - Eigene Modelle aus TM2020 oder TM2 lassen sich nicht in ein anderes Spiel
+    bringen, nur im selben Spiel laden.
+  - ManiaPark sagt nicht, für welches Auto ein Skin ist. Bei Namen wie
+    Canyon, Snow, Rally ... zeigt Second Skin "Anderes Auto?".
+
+
+10. EINSTELLUNGEN UND DATEIEN
+-----------------------------
+
+Im Programmordner:
+  SecondLife.exe           – das Programm (Menü, Second Lap, Second Skin)
+  secondlap.settings.json  – Einstellungen von Second Lap (Ordner, Sprache …)
+  secondlap.log            – Fehlerprotokoll von Second Lap
+  NationsConverterCLI.exe  – der Nations Converter 2
+  Config\, UserData\       – Converter-Einstellungen und NC2-Blöcke/-Items
+
+Außerdem:
+  %APPDATA%\SecondLife\settings.txt         – Sprache und Hell/Dunkel des Menüs
+  %LOCALAPPDATA%\SecondLife\secondlife.log  – Fehlerprotokoll des Menüs
+  %LOCALAPPDATA%\SecondSkin\secondskin.log  – Fehlerprotokoll von Second Skin
+
+In den Einstellungen von Second Lap (Knopf oben rechts) stellst du ein:
+  – Sprache: Automatisch, Deutsch, English, Français
+  – Darstellung: Wie Windows, Hell, Dunkel
+  – Pause zwischen Downloads (schont TMX bei vielen Maps)
+  – Maps pro Converter-Durchgang
+
+
+11. DEINSTALLIEREN
+------------------
+
+Windows-Einstellungen > Apps > Second Life > Deinstallieren.
+Entfernt Programmordner, Verknüpfungen und den Eintrag. Deine konvertierten
+Maps, Skins und das Openplanet-Plugin bleiben erhalten (Plugin bei Bedarf in
+OpenplanetNext\Plugins selbst löschen).
+
+
+12. PROBLEME
+------------
+
+  • Download- oder Konvertierungsfehler bei Maps: steht auf der Karte der Map
+    und in secondlap.log im Programmordner.
+  • Map lädt im Spiel nicht oder sieht falsch aus: in den Einstellungen von
+    Second Lap die NC2-Items neu kopieren und die Map mit beiden Schaltern neu
+    konvertieren.
+  • Das Plugin erscheint nicht: Signature Mode "Developer" prüfen und das
+    Spiel neu starten. Eine alte BulkMapUploader.op im Plugins-Ordner löschen.
+  • Second Life startet nicht oder ein Werkzeug öffnet sich nicht: Meldung
+    steht in %LOCALAPPDATA%\SecondLife\secondlife.log.
+
+
+13. DANK UND LIZENZEN
+---------------------
+
+  • Nations Converter 2 von BigBang1112 (GPL-3.0, siehe LICENSE.txt)
+  • GBX.NET von BigBang1112
+  • TrackmaniaExchange (TMX) für Suche und Downloads
+  • Upload-Methode des Plugins nach XertroVs "Upload Map to Nadeo"
+  • Modell-Pakete auf ManiaPark: bmx22c & DRUNUB, JustSpeeding;
+    Skins auf ManiaPark (maniapark.com) gehören ihren Autoren
+  • Automodelle für die Zuordnung: "trackmania stadium car" und
+    "trackmania 2020 carsport" von amogusstrikesback2 (Sketchfab, CC BY 4.0)
+  • Real-ESRGAN (realesr-general-x4v3) von Xintao Wang u. a. (BSD-3-Clause)
+
+Second Life, Second Lap, Second Skin und das Plugin wurden mit Hilfe von KI
+(Claude) erstellt.

@@ -1,0 +1,266 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Second Life" Width="1200" Height="800" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}"
+        FontFamily="Segoe UI" FontSize="13.5" Foreground="{DynamicResource Txt}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style x:Key="BaseButton" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="Tag" Value="10"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Txt}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+      <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"
+                    CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="0.96" Duration="0:0:0.08"/>
+                      <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="0.96" Duration="0:0:0.08"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1" Duration="0:0:0.12"/>
+                      <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1" Duration="0:0:0.12"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+      <Setter Property="Width" Value="36"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+    </Style>
+
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="14,0"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="bd" Background="Transparent" CornerRadius="15" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Accent}"/>
+                <Setter Property="Foreground" Value="{DynamicResource AccentFg}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- grosse Startkarte -->
+    <Style x:Key="LaunchCard" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Foreground" Value="{DynamicResource Txt}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+      <Setter Property="RenderTransform">
+        <Setter.Value>
+          <TransformGroup><ScaleTransform/><TranslateTransform/></TransformGroup>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="shadowHost" CornerRadius="22" Background="{DynamicResource Card}">
+                <Border.Effect><DropShadowEffect x:Name="sh" BlurRadius="26" ShadowDepth="6" Direction="270" Opacity="0.22" Color="#000000"/></Border.Effect>
+              </Border>
+              <Border x:Name="bd" CornerRadius="22" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" ClipToBounds="True">
+                <Grid>
+                  <!-- farbiger Schimmer oben links, wird beim Drueberfahren staerker -->
+                  <Border x:Name="glow" CornerRadius="21" Background="{DynamicResource CardGlow}" Opacity="0.65"/>
+                  <ContentPresenter Margin="28,26,28,24"/>
+                </Grid>
+              </Border>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-6" Duration="0:0:0.2">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
+                      <DoubleAnimation Storyboard.TargetName="sh" Storyboard.TargetProperty="Opacity" To="0.38" Duration="0:0:0.2"/>
+                      <DoubleAnimation Storyboard.TargetName="sh" Storyboard.TargetProperty="BlurRadius" To="40" Duration="0:0:0.2"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.25">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="0.65" Duration="0:0:0.3"/>
+                      <DoubleAnimation Storyboard.TargetName="sh" Storyboard.TargetProperty="Opacity" To="0.22" Duration="0:0:0.25"/>
+                      <DoubleAnimation Storyboard.TargetName="sh" Storyboard.TargetProperty="BlurRadius" To="26" Duration="0:0:0.25"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.98" Duration="0:0:0.08"/>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.98" Duration="0:0:0.08"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.15"/>
+                      <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.55"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <!-- "Oeffnen"-Knopf unten in der Karte: fuellt sich gruen, wenn die Maus auf der Karte ist -->
+    <Style x:Key="OpenPill" TargetType="Border">
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Accent}"/>
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="OpenText" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+          <Setter Property="Foreground" Value="{DynamicResource AccentFg}"/>
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="IconShadow" TargetType="Image">
+      <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+      <Setter Property="Effect"><Setter.Value><DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.35"/></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <!-- Hintergrund: weiches Licht hinter dem Logo -->
+    <Rectangle Fill="{DynamicResource MenuGlow}" IsHitTestVisible="False"/>
+    <!-- Startmenue -->
+    <Grid x:Name="launcher" Margin="34,26,34,22">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Border CornerRadius="17" Padding="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="rbDe" GroupName="lang" Style="{StaticResource Segment}" Content="DE"/>
+            <RadioButton x:Name="rbEn" GroupName="lang" Style="{StaticResource Segment}" Content="EN"/>
+          </StackPanel>
+        </Border>
+        <Button x:Name="btnTheme" Style="{StaticResource IconButton}" Content="&#xE706;" Margin="8,0,0,0"/>
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-10,0,0">
+        <Image x:Name="imgLogo" Width="128" Height="128" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
+          <Image.Effect><DropShadowEffect BlurRadius="46" ShadowDepth="0" Opacity="0.55" Color="#2BD67B"/></Image.Effect>
+        </Image>
+        <TextBlock Text="Second Life" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+        <TextBlock x:Name="txtTagline" Foreground="{DynamicResource Muted}" FontSize="15.5" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+        <TextBlock x:Name="txtChoose" Foreground="{DynamicResource TxtSoft}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,40,0,16"/>
+        <UniformGrid Columns="2" HorizontalAlignment="Center">
+          <Button x:Name="cardLap" Style="{StaticResource LaunchCard}" Width="410" Margin="0,0,12,0">
+            <DockPanel>
+              <Border DockPanel.Dock="Bottom" Style="{StaticResource OpenPill}" Margin="0,20,0,0">
+                <TextBlock x:Name="txtLapOpen" Style="{StaticResource OpenText}"/>
+              </Border>
+              <Image x:Name="imgLap" DockPanel.Dock="Left" Width="76" Height="76" VerticalAlignment="Top" Style="{StaticResource IconShadow}"/>
+              <StackPanel Margin="20,2,0,0">
+                <TextBlock Text="Second Lap" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Txt}"/>
+                <TextBlock x:Name="txtLapTag" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                <TextBlock x:Name="txtLapDesc" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" LineHeight="20"/>
+              </StackPanel>
+            </DockPanel>
+          </Button>
+          <Button x:Name="cardSkin" Style="{StaticResource LaunchCard}" Width="410" Margin="12,0,0,0">
+            <DockPanel>
+              <Border DockPanel.Dock="Bottom" Style="{StaticResource OpenPill}" Margin="0,20,0,0">
+                <TextBlock x:Name="txtSkinOpen" Style="{StaticResource OpenText}"/>
+              </Border>
+              <Image x:Name="imgSkin" DockPanel.Dock="Left" Width="76" Height="76" VerticalAlignment="Top" Style="{StaticResource IconShadow}"/>
+              <StackPanel Margin="20,2,0,0">
+                <TextBlock Text="Second Skin" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Txt}"/>
+                <TextBlock x:Name="txtSkinTag" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                <TextBlock x:Name="txtSkinDesc" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" LineHeight="20"/>
+              </StackPanel>
+            </DockPanel>
+          </Button>
+        </UniformGrid>
+      </StackPanel>
+
+      <TextBlock x:Name="txtVersion" Grid.Row="2" Foreground="{DynamicResource Muted}" FontSize="12" HorizontalAlignment="Center" Opacity="0.8"/>
+    </Grid>
+
+    <!-- hier erscheint das gewaehlte Werkzeug -->
+    <ContentControl x:Name="host" Visibility="Collapsed" Focusable="False"/>
+  </Grid>
+</Window>

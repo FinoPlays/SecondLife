@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Second Skin als eigenstaendiges Programm (dieselben Quellen stecken auch in Second Life) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>SecondSkin</AssemblyName>
+    <RootNamespace>SecondSkin</RootNamespace>
+    <StartupObject>SecondSkin.App</StartupObject>
+    <ApplicationIcon>SecondSkin.ico</ApplicationIcon>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Product>Second Skin</Product>
+    <AssemblyTitle>Second Skin</AssemblyTitle>
+    <Company>FinoE5</Company>
+    <Copyright>FinoE5</Copyright>
+    <Version>2.4.1</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Core.cs" />
+    <Compile Include="SecondSkin.cs" />
+    <Compile Include="Lzo.cs" />
+    <Compile Include="Upscale.cs" />
+    <Compile Include="ModelPort.cs" />
+    <Compile Include="IconRender.cs" />
+    <EmbeddedResource Include="upscale_v3.bin" LogicalName="upscale_v3.bin" />
+    <EmbeddedResource Include="ui.xaml" LogicalName="ui.xaml" />
+    <EmbeddedResource Include="logo.png" LogicalName="logo.png" />
+    <EmbeddedResource Include="lut_st2cs.bin" LogicalName="lut_st2cs.bin" />
+    <EmbeddedResource Include="lut_cs2st.bin" LogicalName="lut_cs2st.bin" />
+    <EmbeddedResource Include="icon_cs.bin" LogicalName="icon_cs.bin" />
+    <EmbeddedResource Include="icon_st.bin" LogicalName="icon_st.bin" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GBX.NET" Version="2.5.2" />
+  </ItemGroup>
+  <Import Project="../EmbedLibs.targets" />
+</Project>

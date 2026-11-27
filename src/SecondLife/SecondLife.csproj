@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Second Life: Startmenue + Second Lap + Second Skin in einer Exe (.NET Framework 4.8, WPF) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>SecondLife</AssemblyName>
+    <RootNamespace>SecondLife</RootNamespace>
+    <StartupObject>SecondLife.Shell</StartupObject>
+    <ApplicationIcon>SecondLife.ico</ApplicationIcon>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Product>Second Life</Product>
+    <AssemblyTitle>Second Life</AssemblyTitle>
+    <Description>Second Lap + Second Skin</Description>
+    <Company>FinoE5</Company>
+    <Copyright>FinoE5</Copyright>
+    <Version>1.0.1</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0618;CS0649;CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Shell.cs" />
+    <Compile Include="SecondLap.cs" />
+    <Compile Include="../SecondSkin/Core.cs" />
+    <Compile Include="../SecondSkin/SecondSkin.cs" />
+    <Compile Include="../SecondSkin/Lzo.cs" />
+    <Compile Include="../SecondSkin/Upscale.cs" />
+    <Compile Include="../SecondSkin/ModelPort.cs" />
+    <Compile Include="../SecondSkin/IconRender.cs" />
+    <!-- Startmenue -->
+    <EmbeddedResource Include="shell.xaml" LogicalName="shell.xaml" />
+    <EmbeddedResource Include="life.logo.png" LogicalName="life.logo.png" />
+    <EmbeddedResource Include="splash.bin" LogicalName="splash.bin" />
+    <!-- Second Lap -->
+    <EmbeddedResource Include="lap.ui.xaml" LogicalName="lap.ui.xaml" />
+    <EmbeddedResource Include="lap.logo.png" LogicalName="lap.logo.png" />
+    <!-- Second Skin -->
+    <EmbeddedResource Include="../SecondSkin/ui.xaml" LogicalName="ui.xaml" />
+    <EmbeddedResource Include="../SecondSkin/logo.png" LogicalName="logo.png" />
+    <EmbeddedResource Include="../SecondSkin/lut_st2cs.bin" LogicalName="lut_st2cs.bin" />
+    <EmbeddedResource Include="../SecondSkin/lut_cs2st.bin" LogicalName="lut_cs2st.bin" />
+    <EmbeddedResource Include="../SecondSkin/icon_cs.bin" LogicalName="icon_cs.bin" />
+    <EmbeddedResource Include="../SecondSkin/icon_st.bin" LogicalName="icon_st.bin" />
+    <EmbeddedResource Include="../SecondSkin/upscale_v3.bin" LogicalName="upscale_v3.bin" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="PresentationFramework" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GBX.NET" Version="2.5.2" />
+  </ItemGroup>
+  <Import Project="../EmbedLibs.targets" />
+</Project>

@@ -1,0 +1,39 @@
+﻿Second Life – Installer bauen
+=============================
+
+Hier entsteht SecondLife-Setup.exe: ein einzelnes Setup für Second Life
+(Startmenü + Second Lap + Second Skin in einem Programm).
+
+So geht's
+  1. Diese Zip irgendwohin entpacken (z. B. auf den Desktop).
+  2. "Installer bauen.bat" doppelklicken.
+  3. Fertig ist SecondLife-Setup.exe hier im Ordner – die eine Datei reicht
+     zum Installieren.
+
+Woher kommt was
+  • Programm\SecondLife.exe ist schon fertig gebaut (Version 1.0.1). Das
+    Skript baut nur noch das Setup drumherum, mit dem C#-Compiler, der bei
+    Windows dabei ist.
+  • Nations Converter, NC2-Items, Openplanet-Plugin usw. kommen aus dem
+    Ordner "Dateien" von Second Lap. Das Skript sucht ihn
+      – hier im Ordner (Dateien\),
+      – im Nachbarordner "Second Lap Installer bauen\Dateien",
+      – unter Desktop\SecondLap-1.2-Installer-bauen\Second Lap Installer bauen\Dateien,
+      – im installierten Second Life oder Second Lap.
+    Findet es nichts, lädt es den Nations Converter 2 selbst von GitHub
+    (wie "Nach Updates suchen" in Second Lap). Das Openplanet-Plugin nimmt es
+    dann aus deinem OpenplanetNext\Plugins, falls es dort liegt.
+    Ein altes SecondLap.exe und persönliche Dateien (Einstellungen, Logs)
+    daraus werden nicht mit eingepackt.
+  • Programm\LIESMICH.txt und README.txt sind die neuen Anleitungen und
+    ersetzen die alten von Second Lap.
+
+Das Setup
+  • Installiert nach AppData\Local\Programs\Second Life (ohne Admin-Rechte),
+    mit Verknüpfung "Second Life" auf dem Desktop und im Startmenü.
+  • Eine vorhandene Second-Lap-Installation wird abgelöst: Einstellungen und
+    Namens-Cache werden übernommen, alte Verknüpfungen, der alte Eintrag unter
+    "Apps" und der alte Programmordner werden entfernt.
+  • Optional wie gewohnt: NC2-Items kopieren und das Openplanet-Plugin.
+
+Falls etwas schiefgeht, stehen die Compiler-Meldungen in build.log.

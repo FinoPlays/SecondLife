@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+.vs/
+installer/Programm/SecondLife.exe
+installer/payload.zip
+installer/SecondLife-Setup.exe
+installer/build.log
+installer/Dateien/
+__pycache__/
+tools/splash/frames/
+tools/splash/jpg/
+tools/splash/preview/
